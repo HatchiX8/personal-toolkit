@@ -1,0 +1,17 @@
+DEFAULT_EXCLUDE_PATTERNS = [
+    ".git/",
+    ".hg/",
+    ".svn/",
+    ".venv/",
+    "venv/",
+    "env/",
+    "node_modules/",
+    "dist/",
+    "build/",
+    "__pycache__/",
+    ".pytest_cache/",
+    ".mypy_cache/",
+    ".ruff_cache/",
+    ".idea/",
+    ".vscode/",
+]
