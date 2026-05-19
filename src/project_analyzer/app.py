@@ -2,6 +2,7 @@ from pathlib import Path  #將路徑轉換成Path物件 path('路徑')
 
 # 匯入掃描專案的函式，將掃描職責指定給scan_project
 from project_analyzer.config import analyze_config
+from project_analyzer.module_analyzer import analyze_modules
 from project_analyzer.readme import analyze_readme
 from project_analyzer.scanner import scan_project 
 from project_analyzer.stats import analyze_stats
@@ -12,6 +13,7 @@ def run(project_path: Path) -> None: # None代表沒有任何回傳值
     readme_result = analyze_readme(project_path) # 呼叫 README 分析器
     config_result = analyze_config(project_path) # 呼叫 config 分析器
     stats_result = analyze_stats(project_path) # 呼叫 stats 分析器
+    module_result = analyze_modules(project_path) # 呼叫 module_analyzer 分析器
     
     ##檔案分析輸出
     # 輸出層，將結果以易讀的格式印出來
@@ -78,3 +80,27 @@ def run(project_path: Path) -> None: # None代表沒有任何回傳值
     else:
         for large_file in stats_result.large_files:
             print(f"    {large_file.path}: {large_file.size_bytes} bytes")
+
+    ## module_analyzer分析輸出
+    print("Module Analysis:")
+    print("  Module directories:")
+    for module_directory in module_result.module_directories:
+        status = "found" if module_directory.exists else "missing"
+        if module_directory.path is None:
+            print(f"    {module_directory.name}: {status}")
+        else:
+            print(f"    {module_directory.name}: {status} ({module_directory.path})")
+
+    print("  Possible layers:")
+    if not module_result.layers:
+        print("    (unknown)")
+    else:
+        for layer in module_result.layers:
+            print(f"    {layer}")
+
+    print("  Possible entry files:")
+    if not module_result.entry_files:
+        print("    (none)")
+    else:
+        for entry_file in module_result.entry_files:
+            print(f"    {entry_file.name}: {entry_file.path}")
