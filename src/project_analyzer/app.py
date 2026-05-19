@@ -4,6 +4,7 @@ from pathlib import Path  #將路徑轉換成Path物件 path('路徑')
 from project_analyzer.config import analyze_config
 from project_analyzer.module_analyzer import analyze_modules
 from project_analyzer.readme import analyze_readme
+from project_analyzer.reporter import write_architecture_summary
 from project_analyzer.scanner import scan_project 
 from project_analyzer.stats import analyze_stats
 
@@ -14,6 +15,14 @@ def run(project_path: Path) -> None: # None代表沒有任何回傳值
     config_result = analyze_config(project_path) # 呼叫 config 分析器
     stats_result = analyze_stats(project_path) # 呼叫 stats 分析器
     module_result = analyze_modules(project_path) # 呼叫 module_analyzer 分析器
+    report_result = write_architecture_summary(
+        project_path=project_path,
+        scan_result=result,
+        readme_result=readme_result,
+        config_result=config_result,
+        stats_result=stats_result,
+        module_result=module_result,
+    )
     
     ##檔案分析輸出
     # 輸出層，將結果以易讀的格式印出來
@@ -104,3 +113,7 @@ def run(project_path: Path) -> None: # None代表沒有任何回傳值
     else:
         for entry_file in module_result.entry_files:
             print(f"    {entry_file.name}: {entry_file.path}")
+
+    ## reporter輸出
+    print("Report:")
+    print(f"  architecture-summary.md: {report_result.path}")
