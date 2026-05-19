@@ -1,4 +1,4 @@
 from project_analyzer.readme.service import analyze_readme
-from project_analyzer.readme.types import DetectedProjectFile, ReadmeAnalysisResult
+from project_analyzer.readme.types import ReadmeAnalysisResult
 
-__all__ = ["DetectedProjectFile", "ReadmeAnalysisResult", "analyze_readme"]
+__all__ = ["ReadmeAnalysisResult", "analyze_readme"]

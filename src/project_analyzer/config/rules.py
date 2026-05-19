@@ -1,60 +1,16 @@
-# 圖片與常見二進位資源不納入文字行數統計
-IMAGE_EXTENSIONS = {
-    ".avif",
-    ".bmp",
-    ".gif",
-    ".ico",
-    ".jpeg",
-    ".jpg",
-    ".png",
-    ".psd",
-    ".svg",
-    ".tif",
-    ".tiff",
-    ".webp",
-}
+# config 分析模組會檢查的專案根目錄設定檔
+CONFIG_FILE_NAMES = [
+    "package.json",
+    "requirements.txt",
+    "pyproject.toml",
+    "Dockerfile",
+    "docker-compose.yml",
+]
 
-BINARY_EXTENSIONS = {
-    ".7z",
-    ".dll",
-    ".dmg",
-    ".exe",
-    ".gz",
-    ".jar",
-    ".pdf",
-    ".pyc",
-    ".rar",
-    ".sqlite",
-    ".tar",
-    ".zip",
+# 依照常見設定檔推測可能的技術棧；這裡只做保守推測，不解析細部依賴。
+TECHNOLOGY_FILE_RULES = {
+    "Node.js / JavaScript": ["package.json"],
+    "Python": ["requirements.txt", "pyproject.toml"],
+    "Docker": ["Dockerfile"],
+    "Docker Compose": ["docker-compose.yml"],
 }
-
-LOCK_FILE_NAMES = {
-    "Cargo.lock",
-    "Gemfile.lock",
-    "Pipfile.lock",
-    "composer.lock",
-    "package-lock.json",
-    "pnpm-lock.yaml",
-    "poetry.lock",
-    "yarn.lock",
-}
-
-EXCLUDE_DIRECTORY_NAMES = {
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".pytest_cache",
-    ".ruff_cache",
-    ".svn",
-    ".venv",
-    "__pycache__",
-    "agents",
-    "build",
-    "dist",
-    "env",
-    "node_modules",
-    "venv",
-}
-
-LARGE_FILE_SIZE_BYTES = 100 * 1024

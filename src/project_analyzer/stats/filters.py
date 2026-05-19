@@ -1,12 +1,13 @@
 from pathlib import Path
 
-from project_analyzer.config.rules import (
+from project_analyzer.stats.rules import (
     BINARY_EXTENSIONS,
     IMAGE_EXTENSIONS,
     LOCK_FILE_NAMES,
 )
 
-## 依照rules定義的規則，判斷是否應該略過某個檔案的功能模組。這些功能被 config 分析器呼叫，以確保在分析過程中不會處理不必要或不適合分析的檔案。
+
+## 依照 rules 定義的規則，判斷是否應該略過某個檔案，避免 stats 分析器處理不適合統計行數的檔案。
 def should_skip_file(file_path: Path) -> bool:
     file_name = file_path.name # 取得檔案名稱
     suffix = file_path.suffix.lower() # 取得副檔名並轉成小寫，以便後續比對
