@@ -10,10 +10,10 @@ def analyze_readme(project_path: Path) -> ReadmeAnalysisResult:
 
     # 確認路徑是否存在
     if not root_path.exists():
-        raise FileNotFoundError(f"Project path does not exist: {root_path}")
+        raise FileNotFoundError(f"專案路徑不存在：{root_path}")
     # 確認這是不是資料夾
     if not root_path.is_dir():
-        raise NotADirectoryError(f"Project path is not a directory: {root_path}")
+        raise NotADirectoryError(f"專案路徑不是資料夾：{root_path}")
 
     # 呼叫 detector，確認 README.md 是否存在
     readme_path = detect_readme_path(root_path)

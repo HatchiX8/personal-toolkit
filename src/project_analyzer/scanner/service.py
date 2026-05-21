@@ -12,9 +12,9 @@ def scan_project(project_path: Path) -> ScanResult:
 
     # 驗證路徑是否存在且為資料夾，如果不符合條件，則拋出相應的錯誤
     if not root_path.exists():
-        raise FileNotFoundError(f"Project path does not exist: {root_path}")
+        raise FileNotFoundError(f"專案路徑不存在：{root_path}")
     if not root_path.is_dir():
-        raise NotADirectoryError(f"Project path is not a directory: {root_path}")
+        raise NotADirectoryError(f"專案路徑不是資料夾：{root_path}")
 
     # 載入過濾規則，過濾專案根目錄中的.gitignore，如果沒有該文件，則使用預設的過濾規則
     exclude_patterns, exclude_source = _load_exclude_patterns(root_path)

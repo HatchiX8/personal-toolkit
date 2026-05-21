@@ -10,10 +10,10 @@ def analyze_config(project_path: Path) -> ConfigAnalysisResult:
 
     # 確認路徑是否存在
     if not root_path.exists():
-        raise FileNotFoundError(f"Project path does not exist: {root_path}")
+        raise FileNotFoundError(f"專案路徑不存在：{root_path}")
     # 確認這是不是資料夾
     if not root_path.is_dir():
-        raise NotADirectoryError(f"Project path is not a directory: {root_path}")
+        raise NotADirectoryError(f"專案路徑不是資料夾：{root_path}")
 
     config_files = detect_config_files(root_path)
 
