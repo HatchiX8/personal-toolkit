@@ -23,7 +23,7 @@ def main() -> None: ## None代表沒有任何回傳值
     # 建立CLI解析器
     parser = ChineseArgumentParser(
         description="掃描專案資料夾並產生架構摘要。",
-        usage="python -m project_analyzer.cli [-h] 專案路徑",
+        usage="python project_analyzer.py [-h] 專案路徑",
         add_help=False,
     )
     parser.add_argument("-h", "--help", action="help", help="顯示說明並結束。")

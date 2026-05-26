@@ -38,23 +38,16 @@
 
 ## Architecture Task
 
-若任務涉及新增、移動、刪除資料夾或檔案，必須先閱讀 `agents/architecture.md`。
+若任務涉及新增、移動、刪除、拆分資料夾或檔案，或調整 import direction、專案分層，必須先閱讀 `agents/architecture.md`。
+
+`agents/architecture.md` 是 Architecture Task 的載入入口，不保存特定專案的資料夾結構、模組責任或 import direction。
+
+專案客製結構規則由 `agents/architecture.md` 引導讀取 `agents/skills/project-structure.md`。
 
 需額外閱讀：
 
 - agents/architecture.md
 - agents/review.md
-
-適用情境：
-
-- 新增資料夾
-- 新增模組
-- 移動檔案
-- 修改 import direction
-- 調整專案分層
-- 拆分 service、rules、parser、detectors、types 等檔案
-- 新增跨模組共用工具
-- 不得因「最佳實踐」主動新增檔案、模組或資料夾
 
 ## 任務模式
 
@@ -75,6 +68,9 @@
 ```txt
 任務模式：學習模式、正式專案模式
 ```
+
+若任務明確指定 skill，需額外閱讀 agents/skills/<skill-name>.md。
+若 skill 檔案不存在，停止執行並回報缺少的 skill 規則。
 
 ## 必讀規則
 
@@ -142,6 +138,7 @@
 
 - agents/core.md
 - agents/restrictions.md
+- agents/workflow.md
 - agents/review.md
 
 ## 規則優先級
@@ -149,11 +146,12 @@
 規則衝突時，依以下優先級處理：
 
 1. agents/restrictions.md
-2. agents/architecture.md
-3. agents/core.md
-4. agents/workflow.md
-5. agents/frontend.md / agents/backend.md / agents/python-tool.md
-6. agents/review.md
+2. 明確指定或任務觸發載入的 agents/skills/*.md
+3. agents/architecture.md
+4. agents/core.md
+5. agents/workflow.md
+6. agents/frontend.md / agents/backend.md / agents/python-tool.md
+7. agents/review.md
 
 ## 未知情況處理
 
