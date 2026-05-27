@@ -4,6 +4,7 @@ from pathlib import Path
 from api_analyzer.app import run
 from api_analyzer.extractors import RoutePatternScanResult, scan_route_patterns
 from api_analyzer.metrics import ApiMetricsResult, analyze_api_metrics
+from api_analyzer.relations import ApiRelationsResult, analyze_api_relations
 from api_analyzer.scanner import ApiScanResult
 
 
@@ -39,6 +40,9 @@ def main() -> None:
 
     metrics_result = analyze_api_metrics(route_pattern_result)
     _print_metrics_summary(metrics_result)
+
+    relations_result = analyze_api_relations(route_pattern_result)
+    _print_relations_summary(relations_result)
 
 
 def _print_scan_summary(result: ApiScanResult) -> None:
@@ -99,6 +103,48 @@ def _print_metrics_summary(result: ApiMetricsResult) -> None:
             print(f"- {file_metric.api_count} {file_metric.file_path}")
     else:
         print(f"API 數量過多的檔案（>{result.excessive_api_threshold}）：無")
+
+
+def _print_relations_summary(result: ApiRelationsResult) -> None:
+    print("API Relations 關係分析：")
+
+    if result.skipped:
+        print(f"狀態：跳過（{result.skip_reason}）")
+        return
+
+    print(f"controller / route 檔案數：{len(result.controller_files)}")
+    print(f"service 檔案數：{len(result.service_files)}")
+
+    if result.controller_relations:
+        print("controller / route 與 service 關係：")
+        for relation in result.controller_relations:
+            service_status = "有引用 service" if relation.references_service else "未引用 service"
+            print(f"- {relation.api_count} {service_status} {relation.file_path}")
+    else:
+        print("controller / route 與 service 關係：無")
+
+    if result.large_controller_files:
+        print(f"大型 controller / route file（>{result.large_controller_threshold}）：")
+        for relation in result.large_controller_files:
+            print(f"- {relation.api_count} {relation.file_path}")
+    else:
+        print(f"大型 controller / route file（>{result.large_controller_threshold}）：無")
+
+    if result.missing_service_layer_files:
+        print("疑似缺乏分層的 API 檔案：")
+        for relation in result.missing_service_layer_files:
+            print(f"- {relation.file_path}")
+    else:
+        print("疑似缺乏分層的 API 檔案：無")
+
+    concentration = result.api_concentration
+    if concentration.is_concentrated:
+        print(
+            "API 是否集中在單一檔案：是 "
+            f"({concentration.file_path}, {concentration.api_count}/{concentration.total_backend_api_count})"
+        )
+    else:
+        print("API 是否集中在單一檔案：否")
 
 
 if __name__ == "__main__":
