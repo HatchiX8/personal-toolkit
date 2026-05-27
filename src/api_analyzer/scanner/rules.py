@@ -18,11 +18,17 @@ API_FILE_NAME_KEYWORDS = {
     "server",
 }
 
+API_DIRECTORY_NAMES = {
+    "api",
+    "apis",
+}
+
 API_FILE_EXTENSIONS = {
     ".cs",
     ".go",
     ".java",
     ".js",
+    ".ts",
     ".jsx",
     ".php",
     ".py",
