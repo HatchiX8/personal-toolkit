@@ -3,6 +3,7 @@ from pathlib import Path
 
 from api_analyzer.app import run
 from api_analyzer.extractors import RoutePatternScanResult, scan_route_patterns
+from api_analyzer.metrics import ApiMetricsResult, analyze_api_metrics
 from api_analyzer.scanner import ApiScanResult
 
 
@@ -36,6 +37,9 @@ def main() -> None:
     route_pattern_result = scan_route_patterns(args.project_path)
     _print_route_pattern_summary(route_pattern_result)
 
+    metrics_result = analyze_api_metrics(route_pattern_result)
+    _print_metrics_summary(metrics_result)
+
 
 def _print_scan_summary(result: ApiScanResult) -> None:
     print(f"專案路徑：{result.root_path}")
@@ -68,6 +72,33 @@ def _print_route_pattern_summary(result: RoutePatternScanResult) -> None:
             f"- [{pattern.source_type}] {pattern.framework} {method} {path} "
             f"({pattern.file_path}:{line_number})"
         )
+
+
+def _print_metrics_summary(result: ApiMetricsResult) -> None:
+    print("API Metrics 分析：")
+    print(f"endpoint 總數：{result.endpoint_count}")
+    print(
+        "HTTP method 統計："
+        f" GET={result.method_metrics.get_count},"
+        f" POST={result.method_metrics.post_count},"
+        f" PUT={result.method_metrics.put_count},"
+        f" PATCH={result.method_metrics.patch_count},"
+        f" DELETE={result.method_metrics.delete_count}"
+    )
+
+    if result.file_api_counts:
+        print("各檔案 API 數量：")
+        for file_metric in result.file_api_counts:
+            print(f"- {file_metric.api_count} {file_metric.file_path}")
+    else:
+        print("各檔案 API 數量：無")
+
+    if result.excessive_api_files:
+        print(f"API 數量過多的檔案（>{result.excessive_api_threshold}）：")
+        for file_metric in result.excessive_api_files:
+            print(f"- {file_metric.api_count} {file_metric.file_path}")
+    else:
+        print(f"API 數量過多的檔案（>{result.excessive_api_threshold}）：無")
 
 
 if __name__ == "__main__":
